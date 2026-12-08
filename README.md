@@ -51,16 +51,19 @@ python checks/verify_example.py
 
 ## 구현 근거와 출처
 
-기존 비공개 수업 제작 과정에서 공통 장표 지침, 최신 인계, 월·화요일 회차별 Python 생성기, 두 생성기가 함께 쓴 HTML 엔진, 커밋된 HTML의 동작을 확인했습니다. 오래된 제작 기록은 지침에 문서화된 기준과 산출물에서 추정한 도구를 구분합니다. 이 저장소의 빌더와 템플릿은 확인한 동작을 새로 구현했습니다.
+기존 교안의 공통 지침, 최신 인계, 생성 소스와 커밋된 HTML을 대조했습니다. 아래 표에서 기존 수업에 사용된 파일과 이 저장소의 빌드에 들어가는 자료를 확인할 수 있습니다.
 
-| 제작 방식에서 확인한 점 | 이 저장소의 구현과 검수 |
+| 확인한 파일·자료 | 기존 제작과 이 저장소에서의 쓰임 |
 | --- | --- |
-| 공통 엔진의 탐색기, 상단 파일 탭, 단일 Preview, 하단 상태바 | [HTML 틀](skills/lesson-deck/assets/deck.html), [반응형 스타일](skills/lesson-deck/assets/deck.css), [발표 조작](skills/lesson-deck/assets/deck.js). 작은 화면에서 목차를 버튼으로 펼칠 수 있습니다. |
-| 월요일의 정적 도식·짧은 코드 발췌와 화요일의 순위 표·출처 | [Python 빌더](skills/lesson-deck/scripts/build.py)의 이미지, 코드, 표, 출처 블록. 월요일의 줄 범위 방식은 그대로 표현할 수 있고, 화요일처럼 코드 기준점으로 찾을 때는 작성 단계에서 실제 범위를 확정합니다. |
-| 기존 생성기는 강사용 출력에서 노트 속성을 제거해 공개본 생성 | 공개본은 처음부터 노트가 없는 입력으로 렌더링합니다. 강사용 본은 선택적으로 생성합니다. 예제 검수기가 공개본의 바이트 동일성을 확인합니다. |
-| 1280×720 고정 화면, 키보드, 장 위치 복원, 발표 중 수정 | 장표 한 장이 1280×720에 들어오는지 직접 검수합니다. 작은 화면은 Preview 안에서 읽기와 스크롤을 지원합니다. 브라우저 수정은 리뷰용 텍스트 필드에 적용됩니다. |
+| `slide-guidelines.md` | 기존 교안의 작성·화면 검수 지침입니다. 장당 한 가지 메시지, 짧은 코드, 출처와 대체 텍스트, 1280×720 확인 기준을 이 스킬의 작성·검수 절차에 반영했습니다. |
+| `tools/week1_wednesday_engine.py` | 월·화요일 교안을 만들 때 두 생성기가 불러온 공통 템플릿입니다. 탐색기, 탭, 단일 Preview, 상태바, 키보드 이동과 위치 복원 동작을 확인하고 이 저장소에서 새로 구현했습니다. [HTML 틀](skills/lesson-deck/assets/deck.html), [반응형 스타일](skills/lesson-deck/assets/deck.css), [발표 조작](skills/lesson-deck/assets/deck.js) |
+| `tools/make-week2-monday.py`, `tools/make-week2-tuesday.py` | 기존 회차의 HTML을 직접 만든 생성기입니다. 월요일의 정적 도식·줄 범위 발췌와 화요일의 순위 표·코드 기준점·출처 표기를 빌더의 블록 설계에 참고했습니다. 새 빌더는 확정된 행 범위를 읽고, 공개본과 강사용 본을 각각 렌더링합니다. [Python 빌더](skills/lesson-deck/scripts/build.py) |
+| `tools/assets/week2-monday/` | 기존 월요일 생성기는 이 폴더의 SVG와 PNG를 장표에 내장했습니다. 이식할 때 Mermaid `.mmd` 원본과 정적 SVG를 함께 관리하는 방식을 확인했습니다. |
+| 기존 공식 PDF와 공개 참고 자료 | 화요일 실습에는 기후에너지환경부훈령 별표 1 PDF가 검색 입력으로 쓰였습니다. 월요일 교안은 Microsoft의 문서 분할 안내를 출처로 달았습니다. 이식 검수에서는 기존 교안에서 실습 입력과 출처 링크를 어떻게 다뤘는지 확인했습니다. [국가법령정보센터 · 훈령과 별표](https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000272746), [Microsoft Learn · 문서 분할](https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents) |
+| 새 예제의 빌드·실습 입력 | 빌더는 `lesson.json`에 지정된 행만 `search.py`에서 발췌하고 새로 그린 `search-flow.svg`를 HTML에 내장합니다. 실습은 `search.py` 안의 음료 목록을 검색합니다. `notes.example.json`은 강사용 본에만 쓰고, 검수기는 두 빌드에서 공개본이 바이트 단위로 같은지 확인합니다. [예제 폴더](examples/text-search) |
+| 새 예제의 공식 문서 | Python 공식 문서에서 `str.casefold()`의 동작을 확인하고 해당 장표에 출처 링크를 달았습니다. [Python · str.casefold](https://docs.python.org/3/library/stdtypes.html#str.casefold) |
 
-기존 과목의 교안 문장, 배포 연결, 조직 정보, 데모 소스 및 제3자 로고·그림·캡처는 포함하지 않았습니다. [예제 SVG](examples/text-search/search-flow.svg)는 이 저장소의 실습을 위해 새로 그렸고 시스템 글꼴을 사용합니다. [예제 코드](examples/text-search/search.py)와 [장표 원본](examples/text-search/lesson.json)도 이 저장소용으로 작성했습니다. 예제가 근거로 삼은 동작은 공식 문서에서 확인할 수 있습니다. [Python · str.casefold](https://docs.python.org/3/library/stdtypes.html#str.casefold)
+공유 예제의 문구, 코드, 도식은 이 저장소를 위해 작성했고 도식에는 시스템 글꼴을 사용했습니다.
 
 | 제작 도구·스킬 | 역할과 대체 방법 |
 | --- | --- |
