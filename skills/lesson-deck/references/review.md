@@ -1,6 +1,7 @@
 # Review a lesson deck
 
 - Follow the lesson as a learner. Verify prerequisites, exact commands, expected output and a useful failure case. Run the exercise. Compare each code excerpt with the stated source revision and line range. Confirm the facts and open the cited links.
+- Verify exercise access from the public deck using the learner's permissions. If the source repository is inaccessible to learners, use the exercise slide's `sources` to link to the separately shared runnable files and required inputs. One link can point to an archive containing both. Follow the links, download the files into a clean folder, and run the documented command to check the expected result.
 - Check every slide at 1280×720 with the contents open. The title, message, code or visual, source links and status should be visible with no vertical or horizontal scroll needed. Split any slide that needs scrolling at this size. On a narrow viewport, verify the contents toggle, readable wrapping, usable controls and no page-level horizontal scroll. Code and tables can scroll within their own blocks on narrow screens.
 - Test previous and next, Home and End, a chapter jump, a direct `#2` URL and reload. Check that keyboard focus remains visible and links do not replace the presentation tab. Test with reduced motion when the deck uses motion.
 - Check that images load without a network connection, alt text conveys the relationship, and the code is readable and copyable. Review local assets and embedded data for publishing rights, sensitive information and hidden metadata.
