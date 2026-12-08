@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 180" width="680" height="180" role="img" aria-labelledby="title">
+  <title id="title">Convert both strings to a common case, then check for a match</title>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7Z" fill="#8dcce9"/>
+    </marker>
+  </defs>
+  <g fill="#233246" stroke="#627991" stroke-width="2">
+    <rect x="4" y="7" width="194" height="64" rx="12"/>
+    <rect x="4" y="109" width="194" height="64" rx="12"/>
+    <rect x="253" y="58" width="174" height="64" rx="12"/>
+    <rect x="482" y="58" width="194" height="64" rx="12"/>
+  </g>
+  <g stroke="#8dcce9" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M198 39H222V76H248"/>
+    <path d="M198 141H222V104H248"/>
+    <path d="M427 90H477"/>
+  </g>
+  <g fill="#edf3fa" text-anchor="middle" font-family="system-ui, sans-serif" font-size="27">
+    <text x="101" y="49">검색어</text>
+    <text x="101" y="151">목록의 한 줄</text>
+    <text x="340" y="100">대소문자 통일</text>
+    <text x="579" y="100">포함 여부 확인</text>
+  </g>
+</svg>

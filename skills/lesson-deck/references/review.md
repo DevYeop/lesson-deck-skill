@@ -1,0 +1,8 @@
+# Review a lesson deck
+
+- Follow the lesson as a learner. Verify prerequisites, exact commands, expected output and a useful failure case. Run the exercise. Compare each code excerpt with the stated source revision and line range. Confirm the facts and open the cited links.
+- Check every slide at 1280×720 with the contents open. The title, message, code or visual, source links and status should be visible with no vertical or horizontal scroll needed. Split any slide that needs scrolling at this size. On a narrow viewport, verify the contents toggle, readable wrapping, usable controls and no page-level horizontal scroll. Code and tables can scroll within their own blocks on narrow screens.
+- Test previous and next, Home and End, a chapter jump, a direct `#2` URL and reload. Check that keyboard focus remains visible and links do not replace the presentation tab. Test with reduced motion when the deck uses motion.
+- Check that images load without a network connection, alt text conveys the relationship, and the code is readable and copyable. Review local assets and embedded data for publishing rights, sensitive information and hidden metadata.
+- With presenter notes enabled, inspect the instructor HTML and press `N` on a slide with a note and on one without. Scan the public HTML source for note text, note elements and other private data, then open only the files intended for sharing.
+- If using live corrections, press `E`, change a paragraph, press Escape and reload. Confirm the correction stays local and apply the final wording to the lesson source before rebuilding. Use `L` to toggle the drawing layer and `C` to clear it.

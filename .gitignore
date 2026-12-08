@@ -1,0 +1,5 @@
+/dist/
+/.venv*/
+/.agents/skills/lesson-deck/
+__pycache__/
+*.private.json

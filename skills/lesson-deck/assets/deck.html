@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>$title</title>
+  <style>$css</style>
+</head>
+<body data-deck-key="$key">
+  <header class="toolbar">
+    <button type="button" id="toggle-contents" aria-controls="contents" aria-expanded="true">$contents</button>
+    <span id="file-tab"></span>
+    <span class="preview-tab">Preview</span>
+    $note_button
+  </header>
+  <nav id="contents" aria-label="$contents">
+    <p class="deck-title">$title</p>
+    $chapters
+  </nav>
+  <main id="preview">
+    $slides
+    $note_panel
+  </main>
+  <footer class="status">
+    <span id="position" aria-live="polite"></span>
+    <button type="button" id="previous" aria-label="$previous">←</button>
+    <button type="button" id="next" aria-label="$following">→</button>
+  </footer>
+  <canvas id="laser" aria-hidden="true" hidden></canvas>
+  <script>$js</script>
+</body>
+</html>
